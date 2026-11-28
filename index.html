@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clint's Lawn Service | Lawn Care & Landscaping</title>
+<meta name="description" content="Clint's Lawn Service. Lawn care and outdoor maintenance. Explore our website concept and request an estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#183c2b;
+  --green2:#24543a;
+  --lime:#c5e68b;
+  --cream:#f6f7f2;
+  --white:#ffffff;
+  --text:#17231c;
+  --muted:#6b776e;
+  --border:rgba(23,48,34,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1180px,90%);margin:auto}
+.preview-bar{
+  background:#111d16;color:#d7e4d6;
+  text-align:center;padding:9px 15px;
+  font-size:11px;letter-spacing:1.6px;
+}
+.preview-bar span{color:var(--lime)}
+header{
+  background:var(--cream);
+  position:sticky;top:0;z-index:100;
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  height:82px;display:flex;
+  align-items:center;justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{
+  width:42px;height:42px;background:var(--green);
+  color:var(--lime);display:grid;place-items:center;
+  border-radius:12px;font-size:23px;
+}
+.logo-name{
+  font-family:Manrope,sans-serif;font-weight:800;
+  font-size:17px;line-height:1.1;
+}
+.logo-name small{
+  display:block;font-size:10px;letter-spacing:2.5px;
+  font-weight:600;color:var(--muted);margin-top:5px;
+}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-size:13px;font-weight:600;color:#435247}
+.nav-links a:hover{color:#4e8249}
+.nav-cta,.button{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;background:var(--green);color:white;
+  padding:15px 23px;border-radius:5px;font-size:13px;
+  font-weight:700;transition:.25s;border:1px solid var(--green);
+}
+.nav-cta:hover,.button:hover{background:#2b5940;transform:translateY(-2px)}
+.menu-toggle{
+  display:none;background:none;border:0;font-size:24px;
+  color:var(--green);cursor:pointer;
+}
+.hero{padding:70px 0 80px}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1.05fr;
+  align-items:center;gap:58px;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:9px;
+  text-transform:uppercase;letter-spacing:2px;
+  font-size:11px;font-weight:700;color:#57804d;
+}
+.eyebrow:before{
+  content:"";width:22px;height:2px;background:#84aa64;
+}
+.hero h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(44px,5.5vw,76px);
+  line-height:1.06;letter-spacing:-3.5px;
+  font-weight:800;margin:22px 0;
+}
+.hero h1 em{color:#558348;font-style:normal}
+.hero-text{
+  font-size:16px;line-height:1.8;color:var(--muted);
+  max-width:460px;
+}
+.hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.button-light{
+  background:transparent;color:var(--green);
+  border:1px solid var(--border);
+}
+.button-light:hover{background:#e9eee5}
+.hero-notes{
+  display:flex;gap:26px;margin-top:35px;
+  padding-top:24px;border-top:1px solid var(--border);
+}
+.hero-note strong{display:block;font-size:14px;margin-bottom:5px}
+.hero-note span{font-size:11px;color:var(--muted)}
+.hero-image{position:relative}
+.hero-image img{
+  width:100%;height:510px;object-fit:cover;
+  border-radius:8px;display:block;
+}
+.image-card{
+  position:absolute;bottom:24px;left:-26px;
+  background:white;padding:20px 24px;border-radius:6px;
+  box-shadow:0 12px 40px rgba(0,0,0,.09);
+  max-width:240px;
+}
+.image-card strong{font-size:14px;display:block;margin-bottom:6px}
+.image-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.image-card .leaf{color:#638e4d;font-size:19px;margin-bottom:8px}
+.section{padding:100px 0}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:flex-end;gap:30px;margin-bottom:45px;
+}
+.section-head h2{
+  font-family:Manrope,sans-serif;font-size:clamp(34px,4vw,52px);
+  letter-spacing:-2px;line-height:1.12;margin-top:16px;
+}
+.section-head p{color:var(--muted);max-width:380px;line-height:1.8;font-size:14px}
+.services{background:#fff}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px
+}
+.service-card{
+  border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;background:white;transition:.3s;
+}
+.service-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 35px rgba(20,45,30,.08);
+}
+.service-card img{width:100%;height:225px;object-fit:cover;display:block}
+.service-body{padding:25px}
+.service-number{
+  color:#6f9560;font-size:11px;letter-spacing:1px;font-weight:700
+}
+.service-body h3{
+  font-family:Manrope,sans-serif;font-size:20px;margin:12px 0
+}
+.service-body p{color:var(--muted);font-size:13px;line-height:1.75}
+.service-link{
+  display:inline-block;margin-top:18px;font-size:12px;
+  font-weight:700;color:var(--green)
+}
+.service-link span{margin-left:8px}
+.about{background:var(--green);color:white}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:65px;align-items:center;
+}
+.about-image img{
+  width:100%;height:500px;object-fit:cover;border-radius:7px
+}
+.about .eyebrow{color:var(--lime)}
+.about h2{
+  font-family:Manrope,sans-serif;font-size:clamp(35px,4vw,53px);
+  letter-spacing:-2px;line-height:1.13;margin:18px 0 25px
+}
+.about-text{font-size:14px;line-height:1.9;color:#c8d6cb}
+.about-points{margin-top:30px;display:grid;gap:18px}
+.about-point{display:flex;gap:14px;align-items:flex-start}
+.check{
+  background:rgba(197,230,139,.12);color:var(--lime);
+  width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;flex-shrink:0
+}
+.about-point strong{font-size:14px;display:block;margin-bottom:5px}
+.about-point span{font-size:12px;color:#b9cbbd;line-height:1.6}
+.gallery{background:var(--cream)}
+.gallery-grid{
+  display:grid;grid-template-columns:1.15fr .85fr .85fr;
+  grid-template-rows:250px 230px;gap:15px
+}
+.gallery-grid img{
+  width:100%;height:100%;object-fit:cover;
+  border-radius:6px;transition:.4s
+}
+.gallery-grid img:hover{transform:scale(1.015)}
+.gallery-grid .gallery-large{grid-row:span 2}
+.why{background:white}
+.why-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px
+}
+.why-card{padding:28px 22px;border:1px solid var(--border);border-radius:6px}
+.why-icon{font-size:24px;margin-bottom:20px}
+.why-card h3{font-size:15px;margin-bottom:10px}
+.why-card p{font-size:12px;color:var(--muted);line-height:1.75}
+.contact{
+  background:#edf1e8;padding:95px 0
+}
+.contact-box{
+  background:var(--green);border-radius:10px;padding:65px;
+  display:grid;grid-template-columns:1fr 1fr;gap:55px;color:white;
+}
+.contact h2{
+  font-family:Manrope,sans-serif;font-size:clamp(36px,4vw,52px);
+  letter-spacing:-2px;line-height:1.1;margin:20px 0
+}
+.contact-copy{color:#c4d2c5;font-size:14px;line-height:1.8}
+.contact-detail{margin-top:30px;color:var(--lime);font-size:13px}
+.contact-form{display:grid;gap:15px}
+.contact-form label{font-size:11px;color:#d5e2d6}
+.contact-form input,.contact-form textarea,.contact-form select{
+  width:100%;margin-top:8px;padding:14px;
+  border-radius:5px;border:1px solid rgba(255,255,255,.15);
+  background:#244532;color:white;font:13px 'DM Sans',sans-serif;
+  outline:none
+}
+.contact-form input:focus,.contact-form textarea:focus{
+  border-color:var(--lime)
+}
+.contact-form input::placeholder,.contact-form textarea::placeholder{
+  color:#b5c5b7
+}
+.contact-form textarea{height:100px;resize:vertical}
+.contact-form .button{
+  cursor:pointer;background:var(--lime);color:var(--green);
+  border-color:var(--lime);width:100%
+}
+footer{background:#101b14;color:white;padding:35px 0}
+.footer-inner{
+  display:flex;justify-content:space-between;align-items:center;gap:20px
+}
+.footer-brand{font-family:Manrope,sans-serif;font-size:14px;font-weight:800}
+.footer-brand span{color:var(--lime)}
+footer p{color:#a8b5aa;font-size:11px}
+.footer-links{display:flex;gap:22px;font-size:11px;color:#c4d0c5}
+.concept-note{text-align:center;font-size:10px;color:#8b988d;padding:12px;background:#0d160f}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+  .hero-grid{gap:30px}
+  .hero-image img{height:440px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{gap:35px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-box{padding:40px;gap:35px}
+}
+@media(max-width:680px){
+  .nav{height:70px}
+  .nav-links{
+    position:absolute;top:70px;left:0;right:0;
+    background:var(--cream);display:none;flex-direction:column;
+    padding:25px;gap:22px;border-bottom:1px solid var(--border)
+  }
+  .nav-links.open{display:flex}
+  .nav-cta{display:none}
+  .menu-toggle{display:block}
+  .hero{padding:45px 0 65px}
+  .hero-grid{grid-template-columns:1fr;gap:35px}
+  .hero h1{letter-spacing:-2px;font-size:51px}
+  .hero-image img{height:370px}
+  .image-card{left:12px;bottom:12px}
+  .hero-notes{gap:15px}
+  .section{padding:70px 0}
+  .section-head{display:block}
+  .section-head p{margin-top:20px}
+  .section-head h2{letter-spacing:-1.5px}
+  .services-grid{grid-template-columns:1fr}
+  .service-card img{height:240px}
+  .about-grid{grid-template-columns:1fr}
+  .about-image img{height:350px}
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:230px 160px 160px
+  }
+  .gallery-grid .gallery-large{grid-row:auto;grid-column:span 2}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .contact{padding:60px 0}
+  .contact-box{grid-template-columns:1fr;padding:28px 22px;gap:30px}
+  .contact h2{font-size:39px}
+  .footer-inner{flex-direction:column;text-align:center}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:380px){
+  .hero h1{font-size:44px}
+  .why-grid{grid-template-columns:1fr}
+  .hero-notes{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
+
+<div class="preview-bar">
+  <span>WEBSITE CONCEPT</span> &nbsp;·&nbsp; CLINT'S LAWN SERVICE
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">
+      <div class="logo-icon">✳</div>
+      <div class="logo-name">
+        CLINT'S LAWN SERVICE
+        <small>LAWN CARE & OUTDOOR SERVICES</small>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">Get an Estimate ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-content reveal">
+      <div class="eyebrow">A BETTER LOOK FOR YOUR LAWN</div>
+      <h1>A lawn you'll <em>love</em> coming home to.</h1>
+      <p class="hero-text">
+        From regular lawn maintenance to seasonal cleanups,
+        keeping your outdoor space looking its best starts here.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="button">Request an Estimate ↗</a>
+        <a href="#services" class="button button-light">Explore Services</a>
+      </div>
+      <div class="hero-notes">
+        <div class="hero-note">
+          <strong>Reliable care</strong>
+          <span>For your outdoor space</span>
+        </div>
+        <div class="hero-note">
+          <strong>Simple process</strong>
+          <span>Easy estimate requests</span>
+        </div>
+        <div class="hero-note">
+          <strong>Local service</strong>
+          <span>Serving the community</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image reveal">
+      <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=85"
+           alt="Beautiful freshly maintained green lawn">
+      <div class="image-card">
+        <div class="leaf">✳</div>
+        <strong>Your outdoor space, refreshed.</strong>
+        <p>Thoughtful lawn care that makes a difference in how your home looks and feels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">WHAT WE CAN HELP WITH</div>
+        <h2>Everything your lawn<br>needs to look its best.</h2>
+      </div>
+      <p>
+        A well-kept lawn doesn't happen by accident.
+        Explore outdoor services designed to help keep your property clean and cared for.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1599685315640-6ecf8b5c8f35?auto=format&fit=crop&w=900&q=85" alt="Lawn mowing">
+        <div class="service-body">
+          <div class="service-number">01 / LAWN CARE</div>
+          <h3>Lawn Mowing</h3>
+          <p>Keep your lawn neat, fresh, and consistently maintained throughout the season.</p>
+          <a href="#contact" class="service-link">Request information <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1592424002132-7d2c4a6a4b9e?auto=format&fit=crop&w=900&q=85" alt="Garden landscaping">
+        <div class="service-body">
+          <div class="service-number">02 / MAINTENANCE</div>
+          <h3>Yard Cleanup</h3>
+          <p>Help your outdoor space feel cleaner and more organized with seasonal yard cleanup.</p>
+          <a href="#contact" class="service-link">Request information <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1599629950762-7f4f5e5a4e6d?auto=format&fit=crop&w=900&q=85" alt="Outdoor landscaping greenery">
+        <div class="service-body">
+          <div class="service-number">03 / SEASONAL CARE</div>
+          <h3>Seasonal Services</h3>
+          <p>Outdoor maintenance for changing seasons and the needs of your property.</p>
+          <a href="#contact" class="service-link">Request information <span>↗</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-image reveal">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85" alt="Green outdoor space and garden">
+    </div>
+    <div class="about-content reveal">
+      <div class="eyebrow">OUTDOOR CARE MADE SIMPLE</div>
+      <h2>More than just mowing the lawn.</h2>
+      <p class="about-text">
+        Your yard is part of your home. It deserves attention, care,
+        and a little effort to make it a place you enjoy every day.
+        Our goal is to make outdoor maintenance simple and stress-free.
+      </p>
+      <div class="about-points">
+        <div class="about-point">
+          <div class="check">✓</div>
+          <div>
+            <strong>Dependable lawn care</strong>
+            <span>Keeping outdoor spaces neat and well maintained.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="check">✓</div>
+          <div>
+            <strong>Easy communication</strong>
+            <span>Get in touch and tell us what your property needs.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="check">✓</div>
+          <div>
+            <strong>Care for every property</strong>
+            <span>Outdoor maintenance with attention to the details.</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:32px">
+        <a href="#contact" class="button" style="background:var(--lime);color:var(--green);border-color:var(--lime)">Let's Talk About Your Lawn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">OUTDOOR INSPIRATION</div>
+        <h2>Small details.<br>Big difference.</h2>
+      </div>
+      <p>
+        A clean lawn and a thoughtfully maintained outdoor space
+        can change the entire look of a property.
+      </p>
+    </div>
+    <div class="gallery-grid reveal">
+      <img class="gallery-large" src="https://images.unsplash.com/photo-1600690663435-84a6e45dca1c?auto=format&fit=crop&w=1000&q=85" alt="Green lawn landscape">
+      <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=700&q=85" alt="Lawn and landscaping">
+      <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=700&q=85" alt="Garden and lawn">
+    </div>
+  </div>
+</section>
+
+<section class="section why">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">THE EXPERIENCE</div>
+        <h2>Easy from start<br>to finish.</h2>
+      </div>
+      <p>
+        Getting help with your lawn should be straightforward.
+        Here's how the process could work.
+      </p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">✳</div>
+        <h3>Reach Out</h3>
+        <p>Tell us about your lawn and the service you're looking for.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">⌕</div>
+        <h3>Get an Estimate</h3>
+        <p>Discuss your property and find out what your lawn needs.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">↗</div>
+        <h3>Plan Your Service</h3>
+        <p>Arrange the service and schedule that work for your property.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">✿</div>
+        <h3>Enjoy Your Yard</h3>
+        <p>Spend less time worrying about yard work and more time outdoors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div>
+        <div class="eyebrow">LET'S GET STARTED</div>
+        <h2>Ready for a lawn refresh?</h2>
+        <p class="contact-copy">
+          Have a project in mind or need help with regular lawn maintenance?
+          Send a request and let's talk about your outdoor space.
+        </p>
+        <div class="contact-detail">
+          ✳ &nbsp; Request a lawn care estimate
+        </div>
+      </div>
+
+      <form class="contact-form" id="estimateForm">
+        <label>
+          Your name
+          <input type="text" name="name" placeholder="Full name" required>
+        </label>
+        <label>
+          Email address
+          <input type="email" name="email" placeholder="Your email" required>
+        </label>
+        <label>
+          What service are you looking for?
+          <select name="service" required>
+            <option value="">Choose a service</option>
+            <option>Lawn mowing</option>
+            <option>Yard cleanup</option>
+            <option>Seasonal maintenance</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Tell us about your property
+          <textarea name="message" placeholder="Describe what you need..."></textarea>
+        </label>
+        <button class="button" type="submit">Request an Estimate ↗</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">CLINT'S <span>LAWN SERVICE</span></div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>© 2026 Clint's Lawn Service</p>
+  </div>
+</footer>
+
+<div class="concept-note">
+  Unofficial website concept preview — created for demonstration purposes.
+</div>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  menuToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.textContent = '☰';
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.getElementById('estimateForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  alert('This is a website concept preview. The estimate form is a demo and is not connected yet.');
+});
+</script>
+</body>
+</html>
